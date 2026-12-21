@@ -300,7 +300,6 @@
                         </svg>
                         <span class="text-[11px] sm:text-xs text-gold-deep font-semibold">التاريخ</span>
                         <span class="text-xs sm:text-sm font-semibold text-umber mt-1">28 يناير 2027</span>
-                        <span class="text-[10px] sm:text-xs text-umber/75 mt-0.5" dir="ltr">28 / 1 / 2027 م</span>
                     </div>
 
                     <!-- القاعة -->
@@ -386,58 +385,6 @@
                         </a>
                     </div>
                     <p class="font-cairo text-xs text-gold-deep font-medium mt-2.5">امسح الرمز للوصول إلى موقع القاعة</p>
-                </div>
-
-                <!-- ==================== قسم تأكيد الحضور والتهنئة ==================== -->
-                <div class="reveal mt-12 pt-9 border-t border-gold/30 text-right max-w-md mx-auto relative z-10">
-                    <div class="text-center mb-6">
-                        <h3 class="font-amiri text-2xl sm:text-3xl text-gold-deep mb-1">تأكيد الحضور والتهنئة</h3>
-                        <p class="text-xs sm:text-sm text-umber/80">يسعدنا تأكيد حضوركم وترك أمنية جميلة لجَعْفَر وحَوْرَاء</p>
-                    </div>
-
-                    <form id="rsvpForm" class="space-y-4">
-                        <div>
-                            <label for="guestName" class="block text-sm text-umber font-semibold mb-1.5">الاسم الكريم</label>
-                            <input type="text" id="guestName" required placeholder="اكتب اسمك هنا..."
-                                   class="w-full px-4 py-2.5 rounded-xl bg-cream/65 border border-gold/35 text-umber placeholder:text-umber/45 focus:outline-none focus:border-gold-matte focus:ring-2 focus:ring-gold/20 transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm text-umber font-semibold mb-1.5">الحضور</label>
-                            <div class="grid grid-cols-2 gap-3">
-                                <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-gold/35 bg-cream/50 cursor-pointer hover:bg-gold/10 transition has-[:checked]:bg-gold/20 has-[:checked]:border-gold-matte">
-                                    <input type="radio" name="attendance" value="نعم" checked class="accent-[#B89648]">
-                                    <span class="text-xs sm:text-sm font-medium text-umber">سأحضر بإذن الله</span>
-                                </label>
-                                <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-gold/35 bg-cream/50 cursor-pointer hover:bg-gold/10 transition has-[:checked]:bg-gold/20 has-[:checked]:border-gold-matte">
-                                    <input type="radio" name="attendance" value="لا" class="accent-[#B89648]">
-                                    <span class="text-xs sm:text-sm font-medium text-umber">أعتذر عن الحضور</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="wishMessage" class="block text-sm text-umber font-semibold mb-1.5">كلمة تهنئة (اختياري)</label>
-                            <textarea id="wishMessage" rows="3" placeholder="بارك الله لهما وبارك عليهما وجمع بينهما في خير..."
-                                      class="w-full px-4 py-2.5 rounded-xl bg-cream/65 border border-gold/35 text-umber placeholder:text-umber/45 focus:outline-none focus:border-gold-matte focus:ring-2 focus:ring-gold/20 transition resize-none"></textarea>
-                        </div>
-
-                        <button type="submit"
-                                class="w-full py-3 rounded-xl bg-gradient-to-l from-gold-deep via-gold-matte to-gold text-ivory font-cairo font-semibold hover:opacity-95 transition shadow-md cursor-pointer">
-                            إرسال التهنئة وتأكيد الحضور
-                        </button>
-                    </form>
-
-                    <!-- رسالة الشكر الاحتفالية -->
-                    <div id="thankYouMessage" class="hidden mt-6 p-6 rounded-2xl bg-cream/90 border border-gold/40 text-center shadow-sm">
-                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold/20 flex items-center justify-center text-gold-deep">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
-                        <h4 class="font-amiri text-2xl text-gold-deep mb-1">شكراً لمشاركتكم فرحتنا!</h4>
-                        <p id="thankYouText" class="text-sm text-umber leading-relaxed"></p>
-                    </div>
                 </div>
             </div>
 
@@ -623,27 +570,6 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-        });
-
-        // --- 6. معالجة نموذج تأكيد الحضور والتهنئة ---
-        const rsvpForm = document.getElementById('rsvpForm');
-        const thankYouMessage = document.getElementById('thankYouMessage');
-        const thankYouText = document.getElementById('thankYouText');
-
-        rsvpForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('guestName').value.trim();
-            const attendance = document.querySelector('input[name="attendance"]:checked').value;
-
-            rsvpForm.classList.add('hidden');
-            thankYouMessage.classList.remove('hidden');
-            launchSparkles(40);
-
-            if (attendance === 'نعم') {
-                thankYouText.textContent = `أهلاً وسهلاً بك يا ${name}، نسعد جداً بتشريفك لنا في قاعة السحاب ونسأل الله أن يجمعنا على خير وفرح.`;
-            } else {
-                thankYouText.textContent = `شكراً لك يا ${name} على تواصلك وتهنئتك اللطيفة، ونسأل الله أن يديم بيننا الود والمحبة.`;
-            }
         });
     </script>
 </body>
