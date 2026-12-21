@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف جعفر وحوراء</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri, Aref Ruqaa, Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF6F0',
+                        cream: '#F3EBE0',
+                        gold: {
+                            light: '#E5CE9B',
+                            DEFAULT: '#D4AF37',
+                            matte: '#B89648',
+                            deep: '#8E6F2B',
+                        },
+                        umber: '#4A3B28',
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير بألوان عاجية وذهبية */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EBE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B89648;
+            border-radius: 10px;
+        }
+
+        body {
+            background-color: #F3EBE0;
+            color: #4A3B28;
+            overflow-x: hidden;
+        }
+
+        /* ملمس رخامي / ورقي فاخر دافئ بدون أي لون رمادي */
+        .luxury-paper {
+            background-color: #F3EBE0;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(184, 150, 72, 0.09) 0%, transparent 45%),
+                radial-gradient(rgba(184, 150, 72, 0.07) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+        }
+
+        /* شاشة البداية (الظرف / الغلاف الملكي) */
+        .envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+                radial-gradient(rgba(184, 150, 72, 0.08) 1px, transparent 0);
+            background-size: 100% 100%, 22px 22px;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s ease;
+        }
+
+        .envelope-overlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-card {
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+        }
+
+        .envelope-overlay.opened .envelope-card {
+            transform: scale(1.06) translateY(-28px);
+            opacity: 0;
+        }
+
+        /* نبض ذهبي ناعم للختم وزر الفتح */
+        @keyframes goldPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 150, 72, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(184, 150, 72, 0); }
+        }
+        .pulse-gold {
+            animation: goldPulse 2.6s infinite;
+        }
+
+        /* تدرج ذهبي ملكي للنصوص */
+        .text-royal-gold {
+            background: linear-gradient(135deg, #8E6F2B 0%, #B89648 35%, #D4AF37 60%, #8E6F2B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حركة طفو خفيفة للمصابيح/الشراشيب الذهبية */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-gentle {
+            animation: floatGentle 5.5s ease-in-out infinite;
+        }
+
+        /* حركة ظهور المحتوى عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* جزيئات اللمسات الذهبية المتساقطة */
+        #sparklesCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* قوس ذهبي علوي أنيق للبطاقة */
+        .arch-outer {
+            border-radius: 14rem 14rem 2.25rem 2.25rem;
+        }
+        .arch-inner {
+            border-radius: 13.25rem 13.25rem 1.75rem 1.75rem;
+        }
+        @media (max-width: 480px) {
+            .arch-outer {
+                border-radius: 9.5rem 9.5rem 1.75rem 1.75rem;
+            }
+            .arch-inner {
+                border-radius: 8.85rem 8.85rem 1.4rem 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-cairo antialiased selection:bg-gold/25 selection:text-gold-deep">
+
+    <!-- كانفس اللمسات الذهبية المتساقطة -->
+    <canvas id="sparklesCanvas"></canvas>
+
+    <!-- ==================== شاشة البداية التفاعلية (الظرف / الغلاف) ==================== -->
+    <div id="envelopeOverlay" class="envelope-overlay">
+        <div class="envelope-card relative w-[92%] max-w-md bg-ivory rounded-[2.25rem] p-8 sm:p-10 text-center border border-gold-matte/45 shadow-[0_24px_70px_-18px_rgba(142,111,43,0.28)]">
+            <!-- إطار داخلي رفيع -->
+            <div class="absolute inset-2.5 rounded-[1.85rem] border border-gold/30 pointer-events-none"></div>
+
+            <!-- ختم ذهبي علوي -->
+            <div class="relative mx-auto w-20 h-20 mb-5 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-deep p-[2px] shadow-md">
+                <div class="w-full h-full rounded-full bg-ivory flex items-center justify-center">
+                    <svg class="w-10 h-10 text-gold-matte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                </div>
+            </div>
+
+            <p class="font-amiri text-gold-matte text-xl tracking-wide mb-2">دعوة زفاف</p>
+            <h1 class="font-ruqaa text-4xl sm:text-5xl text-royal-gold leading-snug py-1 mb-2">جَعْفَر &amp; حَوْرَاء</h1>
+
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto my-4"></div>
+
+            <p class="font-cairo text-sm text-umber/85 mb-8">بكل الود والمحبة ندعوكم لمشاركتنا فرحتنا</p>
+
+            <!-- زر فتح الدعوة -->
+            <button id="openInvitationBtn" type="button"
+                class="pulse-gold group relative inline-flex items-center justify-center gap-3 px-9 py-3.5 rounded-full bg-gradient-to-l from-gold-deep via-gold-matte to-gold text-ivory font-cairo font-semibold text-base shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer">
+                <span>افتح الدعوة</span>
+                <svg class="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5" />
+                </svg>
+            </button>
+
+            <p class="text-xs text-umber/60 mt-6">انقر لفتح بطاقة الدعوة التفاعلية</p>
+        </div>
+    </div>
+
+    <!-- ==================== المحتوى الرئيسي للدعوة ==================== -->
+    <main class="relative min-h-screen w-full luxury-paper py-8 sm:py-12 px-3 sm:px-6 flex flex-col items-center">
+
+        <!-- البطاقة الرئيسية بإطار ذهبي مزدوج بزوايا مقوسة ناعمة -->
+        <article class="relative w-full max-w-2xl bg-ivory arch-outer border-2 border-gold-matte/55 shadow-[0_28px_80px_-22px_rgba(142,111,43,0.25)] overflow-hidden p-2.5 sm:p-4">
+
+            <!-- مصابيح / شراشيب ذهبية علوية خفيفة -->
+            <div class="absolute top-0 left-8 sm:left-14 w-16 sm:w-20 opacity-85 pointer-events-none float-gentle z-10">
+                <svg viewBox="0 0 100 130" class="w-full h-auto">
+                    <line x1="25" y1="0" x2="25" y2="52" stroke="#B89648" stroke-width="1.2"/>
+                    <rect x="20" y="52" width="10" height="18" rx="5" fill="#D4AF37" opacity="0.85"/>
+                    <line x1="25" y1="70" x2="25" y2="96" stroke="#B89648" stroke-width="0.9"/>
+
+                    <line x1="55" y1="0" x2="55" y2="70" stroke="#B89648" stroke-width="1.2"/>
+                    <rect x="50" y="70" width="10" height="20" rx="5" fill="#B89648" opacity="0.9"/>
+                    <line x1="55" y1="90" x2="55" y2="120" stroke="#B89648" stroke-width="0.9"/>
+                </svg>
+            </div>
+
+            <!-- الإطار الداخلي الذهبي المزدوج -->
+            <div class="relative arch-inner border border-gold/50 px-5 sm:px-10 pt-20 sm:pt-28 pb-20 sm:pb-24 text-center bg-ivory/80">
+
+                <!-- زخرفة علوية داخل القوس -->
+                <div class="reveal mb-5 flex justify-center">
+                    <svg class="w-32 h-5 text-gold-matte" viewBox="0 0 140 20" fill="none">
+                        <path d="M5 10 H52 M88 10 H135" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+                        <path d="M70 2 L78 10 L70 18 L62 10 Z" stroke="currentColor" stroke-width="1.2" fill="#D4AF37" fill-opacity="0.25"/>
+                        <circle cx="52" cy="10" r="2" fill="currentColor"/>
+                        <circle cx="88" cy="10" r="2" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <!-- 1. البسملة / البركة -->
+                <div class="reveal mb-8 sm:mb-10">
+                    <h2 class="font-ruqaa text-2xl sm:text-3xl md:text-4xl text-royal-gold leading-loose py-1">
+                        بارك الله لهما وبارك عليهما وجمع بينهما في خير
+                    </h2>
+                </div>
+
+                <!-- 2. الأبيات الشعرية -->
+                <div class="reveal mb-8 space-y-2.5">
+                    <p class="font-amiri text-xl sm:text-2xl text-umber leading-relaxed">
+                        في ليلة زاهية يضوي الفرح في عالي سماها
+                    </p>
+                    <p class="font-amiri text-xl sm:text-2xl text-umber leading-relaxed">
+                        وبقلوب يملؤها الفرح وتغمرها السعادة
+                    </p>
+                </div>
+
+                <!-- 3. عبارة الدعوة -->
+                <p class="reveal font-amiri text-lg sm:text-xl text-gold-deep mt-6 mb-5">
+                    بصادق الود والمحبة تتشرف
+                </p>
+
+                <!-- 4. أسماء الداعيات -->
+                <div class="reveal my-6 flex items-center justify-center gap-4 sm:gap-8">
+                    <span class="font-ruqaa text-3xl sm:text-4xl text-umber">أم جعفر</span>
+                    <span class="font-amiri text-2xl sm:text-3xl text-gold">&amp;</span>
+                    <span class="font-ruqaa text-3xl sm:text-4xl text-umber">أم علي</span>
+                </div>
+
+                <!-- 5. عبارة حضور حفل الزفاف -->
+                <p class="reveal font-amiri text-lg sm:text-xl text-umber/90 mt-6 mb-8">
+                    بدعوتكم لحضور حفل زفاف
+                </p>
+
+                <!-- 6. أسماء العروسين (المعرس يمين والعروس يسار - بدون ابننا/ابنتنا/ابنتيهما) -->
+                <div class="reveal my-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6 max-w-md mx-auto">
+                    <!-- يمين: المعرس -->
+                    <div class="flex flex-col items-center">
+                        <h3 class="font-ruqaa text-5xl sm:text-6xl text-royal-gold py-2 leading-tight">جَعْفَر</h3>
+                    </div>
+
+                    <!-- فاصل ذهبي -->
+                    <div class="flex flex-col items-center justify-center">
+                        <span class="font-amiri text-3xl sm:text-4xl text-gold-matte">&amp;</span>
+                    </div>
+
+                    <!-- يسار: العروس -->
+                    <div class="flex flex-col items-center">
+                        <h3 class="font-ruqaa text-5xl sm:text-6xl text-royal-gold py-2 leading-tight">حَوْرَاء</h3>
+                    </div>
+                </div>
+
+                <!-- فاصل ذهبي رقيق -->
+                <div class="reveal w-40 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent mx-auto my-6"></div>
+
+                <!-- 7. العبارة الزمنية (بدون يوم الخميس وبدون التاريخ تحتها) -->
+                <p class="reveal font-amiri text-xl sm:text-2xl text-umber mb-8">
+                    وذلك بمشيئة الله تعالى
+                </p>
+
+                <!-- 8. بطاقة التفاصيل (3 أعمدة بأيقونات SVG ذهبية رفيعة) -->
+                <div class="reveal grid grid-cols-3 gap-2 sm:gap-4 py-6 px-2 rounded-2xl bg-cream/75 border border-gold/35 max-w-lg mx-auto shadow-sm">
+                    <!-- التاريخ -->
+                    <div class="flex flex-col items-center justify-center px-1 border-l border-gold/30">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-matte mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span class="text-[11px] sm:text-xs text-gold-deep font-semibold">التاريخ</span>
+                        <span class="text-xs sm:text-sm font-semibold text-umber mt-1">28 يناير 2027</span>
+                        <span class="text-[10px] sm:text-xs text-umber/75 mt-0.5" dir="ltr">28 / 1 / 2027 م</span>
+                    </div>
+
+                    <!-- القاعة -->
+                    <div class="flex flex-col items-center justify-center px-1 border-l border-gold/30">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-matte mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span class="text-[11px] sm:text-xs text-gold-deep font-semibold">القاعة</span>
+                        <span class="text-xs sm:text-sm font-semibold text-umber mt-1">قاعة السحاب</span>
+                    </div>
+
+                    <!-- الوقت -->
+                    <div class="flex flex-col items-center justify-center px-1">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-matte mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="text-[11px] sm:text-xs text-gold-deep font-semibold">الوقت</span>
+                        <span class="text-xs sm:text-sm font-semibold text-umber mt-1">8:00 مساءً</span>
+                    </div>
+                </div>
+
+                <!-- 9. العبارة الختامية -->
+                <p class="reveal font-ruqaa text-2xl sm:text-3xl text-gold-deep mt-9 mb-8">
+                    بحضوركم يتم لنا الفرح والسرور
+                </p>
+
+                <!-- ==================== العداد التنازلي بتوقيت البحرين (UTC+3) ==================== -->
+                <div class="reveal mt-6 mb-9 bg-cream/85 rounded-2xl p-5 sm:p-6 border border-gold/30 shadow-inner">
+                    <p class="font-amiri text-lg text-gold-deep mb-4">الوقت المتبقي على ليلة العمر</p>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                        <div class="bg-ivory rounded-xl py-3 border border-gold/25 shadow-sm">
+                            <span id="days" class="block font-cairo font-bold text-2xl sm:text-3xl text-gold-matte">00</span>
+                            <span class="text-[11px] sm:text-xs text-umber/80 font-medium">يوم</span>
+                        </div>
+                        <div class="bg-ivory rounded-xl py-3 border border-gold/25 shadow-sm">
+                            <span id="hours" class="block font-cairo font-bold text-2xl sm:text-3xl text-gold-matte">00</span>
+                            <span class="text-[11px] sm:text-xs text-umber/80 font-medium">ساعة</span>
+                        </div>
+                        <div class="bg-ivory rounded-xl py-3 border border-gold/25 shadow-sm">
+                            <span id="minutes" class="block font-cairo font-bold text-2xl sm:text-3xl text-gold-matte">00</span>
+                            <span class="text-[11px] sm:text-xs text-umber/80 font-medium">دقيقة</span>
+                        </div>
+                        <div class="bg-ivory rounded-xl py-3 border border-gold/25 shadow-sm">
+                            <span id="seconds" class="block font-cairo font-bold text-2xl sm:text-3xl text-gold-matte">00</span>
+                            <span class="text-[11px] sm:text-xs text-umber/80 font-medium">ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== الأزرار التفاعلية ==================== -->
+                <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-4">
+                    <!-- زر موقع القاعة على خرائط جوجل -->
+                    <a href="https://maps.app.goo.gl/GwhjC4QaPG3LWdGD7?g_st=ic" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-l from-gold-deep via-gold-matte to-gold text-ivory font-cairo font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>موقع القاعة على خرائط جوجل</span>
+                    </a>
+
+                    <!-- زر إضافة الموعد للتقويم -->
+                    <button id="addToCalendarBtn" type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-ivory border border-gold-matte text-gold-deep font-cairo font-semibold text-sm sm:text-base hover:bg-gold/15 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span>إضافة الموعد للتقويم</span>
+                    </button>
+                </div>
+
+                <!-- ==================== قسم رمز QR لموقع القاعة ==================== -->
+                <div class="reveal mt-10 flex flex-col items-center">
+                    <div class="p-3 bg-ivory rounded-2xl border border-gold/40 shadow-sm">
+                        <a href="https://maps.app.goo.gl/GwhjC4QaPG3LWdGD7?g_st=ic" target="_blank" rel="noopener noreferrer" title="افتح موقع قاعة السحاب">
+                            <img
+                                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=4A3B28&bgcolor=FAF6F0&data=https%3A%2F%2Fmaps.app.goo.gl%2FGwhjC4QaPG3LWdGD7%3Fg_st%3Dic"
+                                alt="رمز QR لموقع قاعة السحاب"
+                                onerror="this.onerror=null;this.src='https://placehold.co/160x160/FAF6F0/B89648?text=QR+Map';"
+                                class="w-32 h-32 sm:w-36 sm:h-36 rounded-xl object-contain"
+                            />
+                        </a>
+                    </div>
+                    <p class="font-cairo text-xs text-gold-deep font-medium mt-2.5">امسح الرمز للوصول إلى موقع القاعة</p>
+                </div>
+
+                <!-- ==================== قسم تأكيد الحضور والتهنئة ==================== -->
+                <div class="reveal mt-12 pt-9 border-t border-gold/30 text-right max-w-md mx-auto relative z-10">
+                    <div class="text-center mb-6">
+                        <h3 class="font-amiri text-2xl sm:text-3xl text-gold-deep mb-1">تأكيد الحضور والتهنئة</h3>
+                        <p class="text-xs sm:text-sm text-umber/80">يسعدنا تأكيد حضوركم وترك أمنية جميلة لجَعْفَر وحَوْرَاء</p>
+                    </div>
+
+                    <form id="rsvpForm" class="space-y-4">
+                        <div>
+                            <label for="guestName" class="block text-sm text-umber font-semibold mb-1.5">الاسم الكريم</label>
+                            <input type="text" id="guestName" required placeholder="اكتب اسمك هنا..."
+                                   class="w-full px-4 py-2.5 rounded-xl bg-cream/65 border border-gold/35 text-umber placeholder:text-umber/45 focus:outline-none focus:border-gold-matte focus:ring-2 focus:ring-gold/20 transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-umber font-semibold mb-1.5">الحضور</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-gold/35 bg-cream/50 cursor-pointer hover:bg-gold/10 transition has-[:checked]:bg-gold/20 has-[:checked]:border-gold-matte">
+                                    <input type="radio" name="attendance" value="نعم" checked class="accent-[#B89648]">
+                                    <span class="text-xs sm:text-sm font-medium text-umber">سأحضر بإذن الله</span>
+                                </label>
+                                <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-gold/35 bg-cream/50 cursor-pointer hover:bg-gold/10 transition has-[:checked]:bg-gold/20 has-[:checked]:border-gold-matte">
+                                    <input type="radio" name="attendance" value="لا" class="accent-[#B89648]">
+                                    <span class="text-xs sm:text-sm font-medium text-umber">أعتذر عن الحضور</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="wishMessage" class="block text-sm text-umber font-semibold mb-1.5">كلمة تهنئة (اختياري)</label>
+                            <textarea id="wishMessage" rows="3" placeholder="بارك الله لهما وبارك عليهما وجمع بينهما في خير..."
+                                      class="w-full px-4 py-2.5 rounded-xl bg-cream/65 border border-gold/35 text-umber placeholder:text-umber/45 focus:outline-none focus:border-gold-matte focus:ring-2 focus:ring-gold/20 transition resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3 rounded-xl bg-gradient-to-l from-gold-deep via-gold-matte to-gold text-ivory font-cairo font-semibold hover:opacity-95 transition shadow-md cursor-pointer">
+                            إرسال التهنئة وتأكيد الحضور
+                        </button>
+                    </form>
+
+                    <!-- رسالة الشكر الاحتفالية -->
+                    <div id="thankYouMessage" class="hidden mt-6 p-6 rounded-2xl bg-cream/90 border border-gold/40 text-center shadow-sm">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold/20 flex items-center justify-center text-gold-deep">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h4 class="font-amiri text-2xl text-gold-deep mb-1">شكراً لمشاركتكم فرحتنا!</h4>
+                        <p id="thankYouText" class="text-sm text-umber leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زخارف سفلية: زهور بيضاء/عاجية راقية (يسار) -->
+            <div class="absolute bottom-0 left-0 w-32 sm:w-44 opacity-85 pointer-events-none">
+                <svg viewBox="0 0 180 140" class="w-full h-auto">
+                    <path d="M18,140 Q8,90 48,70 Q38,110 18,140" fill="#DDE2CE" opacity="0.8"/>
+                    <path d="M40,140 Q62,88 112,82 Q75,116 40,140" fill="#CFD6BD" opacity="0.7"/>
+                    <g transform="translate(56, 68)">
+                        <circle cx="0" cy="-12" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="11" cy="-4" r="10" fill="#F3EBE0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="7" cy="10" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="-7" cy="10" r="10" fill="#F3EBE0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="-11" cy="-4" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#D4AF37"/>
+                    </g>
+                    <g transform="translate(22, 108) scale(0.75)">
+                        <circle cx="0" cy="-12" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="11" cy="-4" r="10" fill="#F3EBE0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="7" cy="10" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="-7" cy="10" r="10" fill="#F3EBE0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="-11" cy="-4" r="10" fill="#FAF6F0" stroke="#E5CE9B" stroke-width="0.9"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#B89648"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- زخارف سفلية: أقواس وأوراق ذهبية راقية (يمين) -->
+            <div class="absolute bottom-0 right-0 w-32 sm:w-44 opacity-35 pointer-events-none">
+                <svg viewBox="0 0 200 120" class="w-full h-auto stroke-gold-matte fill-none" stroke-width="1.4">
+                    <path d="M10,120 V62 A38,38 0 0,1 86,62 V120" />
+                    <path d="M22,120 V62 A26,26 0 0,1 74,62 V120" />
+                    <path d="M80,120 V42 A48,48 0 0,1 176,42 V120" />
+                    <path d="M92,120 V42 A36,36 0 0,1 164,42 V120" />
+                    <path d="M104,120 V42 A24,24 0 0,1 152,42 V120" />
+                </svg>
+            </div>
+        </article>
+
+        <!-- تذييل أنيق -->
+        <footer class="mt-6 text-center pb-4">
+            <p class="font-amiri text-base text-gold-deep/85">دامت دياركم عامرة بالأفراح والمسرات</p>
+        </footer>
+    </main>
+
+    <!-- ==================== السكربت التفاعلي ==================== -->
+    <script>
+        // --- 1. جزيئات اللمسات الذهبية المتساقطة (Sparkles) ---
+        const canvas = document.getElementById('sparklesCanvas');
+        const ctx = canvas.getContext('2d');
+        let sparkles = [];
+        let animationActive = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createSparkles(count = 45) {
+            sparkles = [];
+            for (let i = 0; i < count; i++) {
+                sparkles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height * 0.5,
+                    r: Math.random() * 2.5 + 1.2,
+                    speedY: Math.random() * 1.4 + 0.6,
+                    speedX: (Math.random() - 0.5) * 0.8,
+                    alpha: Math.random() * 0.7 + 0.3,
+                    life: Math.random() * 0.005 + 0.002
+                });
+            }
+        }
+
+        function animateSparkles() {
+            if (!animationActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            sparkles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.alpha -= p.life;
+
+                if (p.alpha > 0) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                    ctx.fill();
+                }
+            });
+
+            sparkles = sparkles.filter(p => p.alpha > 0 && p.y < canvas.height + 20);
+            if (sparkles.length > 0) {
+                requestAnimationFrame(animateSparkles);
+            } else {
+                animationActive = false;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function launchSparkles(count = 55) {
+            createSparkles(count);
+            if (!animationActive) {
+                animationActive = true;
+                animateSparkles();
+            }
+        }
+
+        // --- 2. فتح الظرف / البوابة ---
+        const openBtn = document.getElementById('openInvitationBtn');
+        const overlay = document.getElementById('envelopeOverlay');
+
+        openBtn.addEventListener('click', () => {
+            overlay.classList.add('opened');
+            launchSparkles(60);
+            setTimeout(triggerReveal, 280);
+        });
+
+        // --- 3. حركة الظهور الناعم عند التمرير ---
+        function triggerReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 35) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', triggerReveal);
+
+        // --- 4. العداد التنازلي بتوقيت البحرين (UTC+3) ---
+        const targetDate = new Date('2027-01-28T20:00:00+03:00').getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- 5. إضافة الموعد للتقويم (.ics) ---
+        document.getElementById('addToCalendarBtn').addEventListener('click', () => {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Jaafar & Hawraa Wedding//AR',
+                'BEGIN:VEVENT',
+                'DTSTART:20270128T170000Z',
+                'DTEND:20270128T203000Z',
+                'SUMMARY:حفل زفاف جعفر وحوراء',
+                'DESCRIPTION:بصادق الود والمحبة تتشرف أم جعفر وأم علي بدعوتكم لحضور حفل زفاف جعفر وحوراء.',
+                'LOCATION:قاعة السحاب - https://maps.app.goo.gl/GwhjC4QaPG3LWdGD7?g_st=ic',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'زفاف_جعفر_وحوراء.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+
+        // --- 6. معالجة نموذج تأكيد الحضور والتهنئة ---
+        const rsvpForm = document.getElementById('rsvpForm');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+        const thankYouText = document.getElementById('thankYouText');
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+
+            rsvpForm.classList.add('hidden');
+            thankYouMessage.classList.remove('hidden');
+            launchSparkles(40);
+
+            if (attendance === 'نعم') {
+                thankYouText.textContent = `أهلاً وسهلاً بك يا ${name}، نسعد جداً بتشريفك لنا في قاعة السحاب ونسأل الله أن يجمعنا على خير وفرح.`;
+            } else {
+                thankYouText.textContent = `شكراً لك يا ${name} على تواصلك وتهنئتك اللطيفة، ونسأل الله أن يديم بيننا الود والمحبة.`;
+            }
+        });
+    </script>
+</body>
+</html>
